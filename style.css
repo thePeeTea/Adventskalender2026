@@ -264,7 +264,11 @@ h1 {
     aspect-ratio: var(--w) / var(--h);
 }
 
-.house svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.house svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Die vordere Straße ragt in die hintere hinein: nur die Türchen selbst nehmen Klicks an. */
+.street, .house { pointer-events: none; }
+.win { pointer-events: auto; }
 .house .overlay { overflow: visible; pointer-events: none; }
 
 .wall-wood { fill: var(--wall-wood); }
