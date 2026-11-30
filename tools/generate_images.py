@@ -67,7 +67,7 @@ def to_webp(day):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("days", nargs="+", help="Tage (1–24), 'all' oder 'convert'")
+    parser.add_argument("days", nargs="+", help="Tage (1 bis 24), 'all' oder 'convert'")
     parser.add_argument("--force", action="store_true", help="vorhandene Bilder überschreiben")
     parser.add_argument("--model", default="gpt-image-2")
     parser.add_argument("--quality", default="medium", choices=["low", "medium", "high"])

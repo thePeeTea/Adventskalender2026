@@ -2,7 +2,7 @@
 const TEXT = {
     de: {
         title: 'Stiefel füllen',
-        how: 'Fang die Leckereien mit dem Stiefel – aber weich der Kohle aus!',
+        how: 'Fang die Leckereien mit dem Stiefel, aber weich der Kohle aus!',
         control: 'Steuern mit Maus, Finger oder Pfeiltasten.',
         start: "Los geht's",
         again: 'Nochmal spielen',
@@ -13,7 +13,7 @@ const TEXT = {
     },
     en: {
         title: 'Fill the boot',
-        how: 'Catch the treats with the boot – but dodge the coal!',
+        how: 'Catch the treats with the boot, but dodge the coal!',
         control: 'Use your mouse, finger or arrow keys.',
         start: "Let's go",
         again: 'Play again',

@@ -1,4 +1,4 @@
-# Adventskalender 2026 – Das Winterdorf leuchtet auf
+# Adventskalender 2026: Das Winterdorf leuchtet auf
 
 Ein verschneites Dorf als Adventskalender: Die 24 Türchen sind Fenster und Türen der Häuser. Geöffnete Fenster leuchten, und mit jedem Dezembertag wird es draußen später, vom Wintermorgen bis zur Weihnachtsnacht. Reines HTML/CSS/JS ohne Build-Schritt, gehostet über GitHub Pages.
 
