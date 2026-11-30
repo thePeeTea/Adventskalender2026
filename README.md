@@ -19,3 +19,6 @@ Ein verschneites Dorf als Adventskalender: Die 24 Türchen sind Fenster und Tür
 3. Höhe mindestens ca. 700 px, damit das Dorf groß genug dargestellt wird.
 
 Der Fortschritt wird nur im Browser gespeichert (`localStorage`); ist das im iFrame blockiert, funktioniert der Kalender trotzdem, merkt sich geöffnete Türchen aber nicht.
+
+## Updates veröffentlichen
+Bei jeder Änderung die Version erhöhen: `VERSION` in `app.js` und alle `?v=` in `index.html` auf denselben neuen Wert setzen. Sonst sehen Browser bis zu 10 Minuten lang alte Dateien.
