@@ -1,7 +1,7 @@
 (() => {
     const YEAR = 2026;
     // Bei jedem Update erhöhen (auch die ?v= in index.html), damit Browser keine alten Dateien nutzen.
-    const VERSION = '20261130d';
+    const VERSION = '20261130e';
     const DAY_MS = 864e5;
     const KEY_OPENED = 'advent2026_opened';
     const KEY_LANG = 'advent2026_lang';

@@ -574,12 +574,21 @@ h1 {
 
 .mem-intro { margin: 0 0 0.6rem; color: #6a5d4a; }
 .mem-hud { display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-weight: 700; }
-.mem-hud span { padding: 0.2rem 0.8rem; border-radius: 999px; background: #f1e6d2; }
+.mem-hud span { padding: 0.25rem 0.9rem; border-radius: 999px; color: #fff; background: #2c3d72; }
+.mem-board {
+    padding: 0.7rem;
+    border-radius: 14px;
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 6px),
+        radial-gradient(ellipse at 50% 40%, #44705a, #1f3a2c 85%);
+    box-shadow: inset 0 0 0 2px rgba(227, 176, 75, 0.55), inset 0 0 40px rgba(0, 0, 0, 0.45);
+}
 .memory { position: relative; }
 .mem-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
 @media (max-width: 560px) { .mem-grid { grid-template-columns: repeat(4, 1fr); gap: 0.4rem; } }
 
 .mem-card {
+    position: relative;
     aspect-ratio: 1;
     padding: 0;
     border: 0;
@@ -597,7 +606,22 @@ h1 {
     transform-style: preserve-3d;
     transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
 }
+.mem-card:not(.flipped):not(.matched):hover .mem-inner { transform: translateY(-3px); }
 .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+.mem-card.matched .mem-inner { animation: mem-pop 0.5s ease; }
+.mem-card.matched::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 12px;
+    pointer-events: none;
+    animation: mem-glow 1s ease-out forwards;
+}
+@keyframes mem-pop { 50% { transform: rotateY(180deg) scale(1.08); } }
+@keyframes mem-glow {
+    from { box-shadow: 0 0 0 0 rgba(255, 214, 120, 0.9), 0 0 24px 8px rgba(255, 214, 120, 0.8); }
+    to { box-shadow: 0 0 0 6px rgba(255, 214, 120, 0), 0 0 24px 8px rgba(255, 214, 120, 0); }
+}
 .mem-back, .mem-front {
     position: absolute;
     inset: 0;
@@ -605,18 +629,20 @@ h1 {
     place-items: center;
     border-radius: 10px;
     backface-visibility: hidden;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
 }
 .mem-back {
     border: 2px solid #e3b04b;
     background:
+        url('images/memory/back.webp') center / cover,
         radial-gradient(circle, rgba(255, 255, 255, 0.35) 0 1.2px, transparent 2px) 0 0 / 16px 16px,
         radial-gradient(circle, rgba(255, 224, 138, 0.45) 0 1px, transparent 1.8px) 8px 8px / 16px 16px,
         linear-gradient(160deg, #34488a, #16224a);
 }
-.mem-back::after { content: '✦'; color: #f2c14e; font-size: 1.8rem; text-shadow: 0 0 8px rgba(242, 193, 78, 0.7); }
 .mem-front { transform: rotateY(180deg); border: 2px solid #e8d9bd; background: #fffaf1; }
 .mem-front svg { width: 74%; height: 74%; }
+.mem-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mem-card.matched .mem-front { border-color: #e3b04b; box-shadow: 0 0 0 2px #e3b04b, 0 0 14px rgba(227, 176, 75, 0.7); }
 .mem-card.matched { cursor: default; }
 

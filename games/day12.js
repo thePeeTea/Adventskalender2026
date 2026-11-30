@@ -27,6 +27,9 @@ const TEXT = {
     },
 };
 
+// Gemalte Motive in images/memory/<id>.webp; die gezeichneten SVGs bleiben als Ersatz, falls ein Bild fehlt.
+const IDS = ['tree', 'star', 'snowman', 'gift', 'candle', 'mitten', 'heart', 'candycane', 'bauble', 'snowflake', 'cocoa', 'house'];
+
 const LINE = 'stroke="#3a2a2a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
 
 // 12 Motive, je viewBox 0 0 64 64
@@ -80,7 +83,7 @@ export function start(container, { lang, best = 0, onEnd }) {
         <div class="memory">
             <p class="mem-intro">${t.intro}</p>
             <div class="mem-hud"><span class="mem-moves"></span><span class="mem-time"></span></div>
-            <div class="mem-grid"></div>
+            <div class="mem-board"><div class="mem-grid"></div></div>
             <div class="game-overlay" hidden></div>
         </div>`;
     const grid = container.querySelector('.mem-grid');
@@ -108,9 +111,10 @@ export function start(container, { lang, best = 0, onEnd }) {
             <button type="button" class="mem-card" data-i="${i}" aria-label="${t.card} ${i + 1}">
                 <span class="mem-inner">
                     <span class="mem-back"></span>
-                    <span class="mem-front"><svg viewBox="0 0 64 64" aria-hidden="true">${SYMBOLS[sym]}</svg></span>
+                    <span class="mem-front"><svg viewBox="0 0 64 64" aria-hidden="true">${SYMBOLS[sym]}</svg><img src="images/memory/${IDS[sym]}.webp" alt=""></span>
                 </span>
             </button>`).join('');
+        grid.querySelectorAll('img').forEach(img => img.addEventListener('error', () => img.remove(), { once: true }));
     }
 
     function flip(btn) {

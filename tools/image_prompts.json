@@ -248,5 +248,59 @@
         "en": "The village square with the lit Christmas tree, every window glowing"
       }
     }
-  ]
+  ],
+  "memory": {
+    "style": "Square illustration for a memory card: a single object, centered, filling about 70 percent of the frame. Cozy storybook painting with gouache texture, soft warm lighting, rich but clean detail, gentle shadow under the object. Plain warm cream paper background (#f8efdc) with a very soft vignette, identical for every card. No text, letters, numbers or logos. No people, no faces, no religious symbols, no flags.",
+    "back": "Square ornate card back design: deep night-blue background with tiny scattered gold stars and delicate snowflakes, a glowing golden eight-pointed star emblem in the center surrounded by a thin wreath of fir twigs, an elegant thin gold border with small corner ornaments, perfectly symmetrical, cozy storybook painting style with gouache texture. No text, letters or numbers.",
+    "cards": [
+      {
+        "id": "tree",
+        "object": "a small decorated Christmas tree with red and gold baubles and a gold star on top, in a little wooden pot"
+      },
+      {
+        "id": "star",
+        "object": "a shining golden Christmas star ornament with a soft glow"
+      },
+      {
+        "id": "snowman",
+        "object": "a cheerful snowman with a black top hat, red knitted scarf and carrot nose"
+      },
+      {
+        "id": "gift",
+        "object": "a wrapped present in red paper with a gold satin ribbon and a big bow"
+      },
+      {
+        "id": "candle",
+        "object": "a lit red candle with a warm flame, sitting in a ring of fir twigs and red berries"
+      },
+      {
+        "id": "mitten",
+        "object": "a single blue knitted mitten with a white snowflake pattern and a fluffy white cuff"
+      },
+      {
+        "id": "heart",
+        "object": "a gingerbread heart cookie with white icing decoration and a small red ribbon"
+      },
+      {
+        "id": "candycane",
+        "object": "a red and white striped candy cane with a small green bow"
+      },
+      {
+        "id": "bauble",
+        "object": "a shiny red glass Christmas bauble with a gold cap and a delicate gold pattern"
+      },
+      {
+        "id": "snowflake",
+        "object": "a large delicate ice-blue snowflake crystal, sparkling"
+      },
+      {
+        "id": "cocoa",
+        "object": "a red mug of hot cocoa with whipped cream, marshmallows and rising steam"
+      },
+      {
+        "id": "house",
+        "object": "a tiny snow-covered gingerbread-style cottage with warmly glowing windows"
+      }
+    ]
+  }
 }
