@@ -1,0 +1,9 @@
+.DS_Store
+.env
+raw/
+node_modules/
+*.log
+
+# Planungsdokumente (intern, gehören nicht auf die öffentliche Seite)
+PROMPT.md
+sprueche.md

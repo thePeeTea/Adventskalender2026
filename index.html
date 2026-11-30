@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>Adventskalender 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="no-anim">
+    <div class="sky" aria-hidden="true">
+        <div class="stars"></div>
+        <div class="sun"></div>
+        <div class="moon"></div>
+    </div>
+    <canvas class="snow-canvas" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+        <div class="titles">
+            <h1 data-i18n="title">Adventskalender</h1>
+            <p class="subtitle" data-i18n="subtitle">Das Winterdorf leuchtet auf</p>
+        </div>
+        <p class="countdown" id="countdown"></p>
+        <button id="lang-toggle" class="pill-btn" type="button">EN</button>
+    </header>
+
+    <main class="scene">
+        <svg class="hills" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+            <path class="hill-far" d="M0 120 Q150 40 300 100 T600 80 T900 95 T1200 70 V200 H0Z"/>
+            <path class="hill-near" d="M0 160 Q200 100 420 150 T820 135 T1200 145 V200 H0Z"/>
+        </svg>
+        <div class="village-wrap">
+            <div class="edge edge-left" aria-hidden="true"></div>
+            <div class="village" id="village"></div>
+            <div class="edge edge-right" aria-hidden="true"></div>
+        </div>
+        <div class="ground" aria-hidden="true"></div>
+    </main>
+
+    <dialog id="modal" class="modal" aria-labelledby="modal-title">
+        <div class="modal-inner">
+            <button class="modal-close" type="button" data-i18n-label="close" aria-label="Schließen">&times;</button>
+            <h2 id="modal-title"></h2>
+            <figure class="modal-figure" id="modal-figure"></figure>
+            <p class="modal-text" id="modal-text"></p>
+            <button class="game-btn" id="game-btn" type="button" hidden></button>
+        </div>
+    </dialog>
+
+    <p class="test-badge" id="test-badge" hidden></p>
+
+    <script src="content.js"></script>
+    <script src="houses.js"></script>
+    <script src="scenery.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
