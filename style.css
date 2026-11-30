@@ -242,6 +242,8 @@ h1 {
     .street-front { margin-top: 0; }
     .street-back::before { content: none; }
     .street-back .house { filter: none; }
+    /* im Umbruch steht über dem Baum eine Häuserreihe statt Himmel */
+    .night-star { display: none; }
     .house { --s: var(--sb); }
 }
 

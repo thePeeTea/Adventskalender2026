@@ -81,7 +81,7 @@ const HOUSES = [
             <circle class="bauble red" cx="38" cy="170" r="3.8"/><circle class="bauble gold" cx="64" cy="164" r="3.4"/>
             <circle class="bauble red" cx="104" cy="168" r="3.6"/><circle class="bauble gold" cx="82" cy="140" r="3.2"/>`,
         overlay: `
-            <g class="night-star"><circle cx="70" cy="-34" r="9"/><path d="M70 -58V-10M46 -34H94M57 -47L83 -21M83 -47L57 -21"/></g>
+            <g class="night-star"><circle cx="70" cy="-108" r="9"/><path d="M70 -132V-84M46 -108H94M57 -121L83 -95M83 -121L57 -95"/></g>
             <g class="tree-lights">
                 <circle cx="62" cy="68" r="3.2"/><circle cx="80" cy="80" r="3.2"/><circle cx="52" cy="108" r="3.2"/>
                 <circle cx="76" cy="104" r="3.2"/><circle cx="96" cy="124" r="3.2"/><circle cx="40" cy="128" r="3.2"/>
