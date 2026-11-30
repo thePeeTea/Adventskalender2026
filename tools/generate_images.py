@@ -8,6 +8,7 @@ Aufruf (aus dem Projektordner):
     python3 tools/generate_images.py 5 --force    # Tag 5 neu erzeugen
     python3 tools/generate_images.py convert      # nur raw/*.png → images/*.webp
     python3 tools/generate_images.py memory       # Memory-Karten (Tag 12) und Rückseite
+    python3 tools/generate_images.py assets       # Spiel-Hintergründe (images/games/)
 
 Der API-Schlüssel steht in .env (OPENAI_API_KEY=...), die Original-PNGs landen in raw/ (nicht im Repo).
 """
@@ -85,6 +86,22 @@ def main():
     RAW.mkdir(exist_ok=True)
     IMAGES.mkdir(exist_ok=True)
     entries = {e["day"]: e for e in PROMPTS["days"]}
+
+    if args.days == ["assets"]:
+        out = IMAGES / "games"
+        out.mkdir(exist_ok=True)
+        key = api_key()
+        for asset in PROMPTS["assets"]:
+            raw = RAW / f"{asset['id']}.png"
+            if raw.exists() and not args.force:
+                print(f"{asset['id']}: schon vorhanden")
+                continue
+            print(f"{asset['id']}: erzeuge …", flush=True)
+            raw.write_bytes(generate({"day": asset["id"]}, key, args.model, args.quality, asset["prompt"], asset["size"]))
+            dst = out / f"{asset['id']}.webp"
+            subprocess.run(["cwebp", "-quiet", "-q", "80", "-resize", str(asset["width"]), "0", str(raw), "-o", str(dst)], check=True)
+            print(f"{asset['id']}: fertig, {dst.stat().st_size // 1024} KB", flush=True)
+        return
 
     if args.days == ["memory"]:
         mem = PROMPTS["memory"]

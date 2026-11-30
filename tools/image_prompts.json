@@ -302,5 +302,13 @@
         "object": "a tiny snow-covered gingerbread-style cottage with warmly glowing windows"
       }
     ]
-  }
+  },
+  "assets": [
+    {
+      "id": "day18-bg",
+      "size": "1536x1024",
+      "width": 1200,
+      "prompt": "Top-down view straight from above of a large rolled-out sheet of smooth, pale golden cookie dough covering most of a floured wooden kitchen table. Along the edges only: a wooden rolling pin at the bottom left, a small bowl of flour at the top right, a few sprigs of fir and a cinnamon stick in one corner, light flour dust. The middle of the dough is completely empty, flat and evenly lit. Warm cozy kitchen light, storybook gouache painting with soft paper grain, matching cozy winter village illustrations. No text, letters or numbers, no people, no hands, no cookie cutters, no cookies."
+    }
+  ]
 }
