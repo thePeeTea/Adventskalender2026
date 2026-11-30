@@ -1,12 +1,12 @@
 (() => {
     const YEAR = 2026;
     // Bei jedem Update erhöhen (auch die ?v= in index.html), damit Browser keine alten Dateien nutzen.
-    const VERSION = '20261130c';
+    const VERSION = '20261130d';
     const DAY_MS = 864e5;
     const KEY_OPENED = 'advent2026_opened';
     const KEY_LANG = 'advent2026_lang';
     // Spiele, die schon fertig sind (games/<name>.js); die übrigen zeigen „Spiel kommt bald“.
-    const READY_GAMES = new Set(['day06']);
+    const READY_GAMES = new Set(['day06', 'day12']);
 
     const UI = {
         de: {
@@ -426,7 +426,11 @@
             game = mod.start(gameArea, {
                 lang,
                 best: Number(store.get(key)) || 0,
-                onEnd: score => { if (score > (Number(store.get(key)) || 0)) store.set(key, String(score)); },
+                onEnd: score => {
+                    const prev = Number(store.get(key)) || 0;
+                    const better = mod.lowerIsBetter ? !prev || score < prev : score > prev;
+                    if (better) store.set(key, String(score));
+                },
             });
         } catch {
             gameArea.textContent = UI[lang].gameError;
