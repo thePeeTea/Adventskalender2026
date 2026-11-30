@@ -309,6 +309,46 @@
       "size": "1536x1024",
       "width": 1200,
       "prompt": "Top-down view straight from above of a large rolled-out sheet of smooth, pale golden cookie dough covering most of a floured wooden kitchen table. Along the edges only: a wooden rolling pin at the bottom left, a small bowl of flour at the top right, a few sprigs of fir and a cinnamon stick in one corner, light flour dust. The middle of the dough is completely empty, flat and evenly lit. Warm cozy kitchen light, storybook gouache painting with soft paper grain, matching cozy winter village illustrations. No text, letters or numbers, no people, no hands, no cookie cutters, no cookies."
+    },
+    {
+      "id": "cookie-star",
+      "size": "1024x1024",
+      "width": 256,
+      "transparent": true,
+      "prompt": "Top-down view straight from above of a single freshly baked five-pointed star shaped butter cookie, golden brown with slightly darker baked edges and a fine crumbly texture, decorated with a neat white royal icing outline and a few red and gold sugar pearls. Cozy storybook gouache painting style with soft warm light, matching cozy winter illustrations. The cookie is centered and fills about 85 percent of the frame, isolated on a fully transparent background, no plate, no shadow, no text.",
+      "model": "gpt-image-1.5"
+    },
+    {
+      "id": "cookie-heart",
+      "size": "1024x1024",
+      "width": 256,
+      "transparent": true,
+      "prompt": "Top-down view straight from above of a single freshly baked heart shaped butter cookie, golden brown with slightly darker baked edges and a fine crumbly texture, decorated with a white royal icing outline with tiny piped dots and a small red icing heart in the middle. Cozy storybook gouache painting style with soft warm light, matching cozy winter illustrations. The cookie is centered and fills about 85 percent of the frame, isolated on a fully transparent background, no plate, no shadow, no text.",
+      "model": "gpt-image-1.5"
+    },
+    {
+      "id": "cookie-tree",
+      "size": "1024x1024",
+      "width": 256,
+      "transparent": true,
+      "prompt": "Top-down view straight from above of a single freshly baked Christmas tree shaped butter cookie, golden brown with slightly darker baked edges and a fine crumbly texture, decorated with green icing branches with white snowy tips and colorful sugar pearl ornaments, a small gold icing star on top. Cozy storybook gouache painting style with soft warm light, matching cozy winter illustrations. The cookie is centered and fills about 85 percent of the frame, isolated on a fully transparent background, no plate, no shadow, no text.",
+      "model": "gpt-image-1.5"
+    },
+    {
+      "id": "cookie-moon",
+      "size": "1024x1024",
+      "width": 256,
+      "transparent": true,
+      "prompt": "Top-down view straight from above of a single freshly baked crescent moon shaped butter cookie, golden brown with slightly darker baked edges and a fine crumbly texture, decorated with a white royal icing outline and a tiny gold sugar star. Cozy storybook gouache painting style with soft warm light, matching cozy winter illustrations. The cookie is centered and fills about 85 percent of the frame, isolated on a fully transparent background, no plate, no shadow, no text.",
+      "model": "gpt-image-1.5"
+    },
+    {
+      "id": "cookie-snowman",
+      "size": "1024x1024",
+      "width": 256,
+      "transparent": true,
+      "prompt": "Top-down view straight from above of a single freshly baked snowman (two stacked circles) shaped butter cookie, golden brown with slightly darker baked edges and a fine crumbly texture, decorated with white icing covering the body, small dark chocolate buttons and eyes, a red icing scarf and an orange icing carrot nose. Cozy storybook gouache painting style with soft warm light, matching cozy winter illustrations. The cookie is centered and fills about 85 percent of the frame, isolated on a fully transparent background, no plate, no shadow, no text.",
+      "model": "gpt-image-1.5"
     }
   ]
 }

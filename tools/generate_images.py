@@ -39,14 +39,17 @@ def build_prompt(entry):
     return f"{PROMPTS['style']} {PROMPTS['light'][entry['light']]} Scene: {entry['scene']}"
 
 
-def generate(entry, key, model, quality, prompt=None, size="1536x1024"):
-    body = json.dumps({
+def generate(entry, key, model, quality, prompt=None, size="1536x1024", transparent=False):
+    payload = {
         "model": model,
         "prompt": prompt or build_prompt(entry),
         "size": size,
         "quality": quality,
         "n": 1,
-    }).encode()
+    }
+    if transparent:
+        payload.update(background="transparent", output_format="png")
+    body = json.dumps(payload).encode()
     req = urllib.request.Request(
         "https://api.openai.com/v1/images/generations",
         data=body,
@@ -97,9 +100,9 @@ def main():
                 print(f"{asset['id']}: schon vorhanden")
                 continue
             print(f"{asset['id']}: erzeuge …", flush=True)
-            raw.write_bytes(generate({"day": asset["id"]}, key, args.model, args.quality, asset["prompt"], asset["size"]))
+            raw.write_bytes(generate({"day": asset["id"]}, key, asset.get("model", args.model), args.quality, asset["prompt"], asset["size"], asset.get("transparent", False)))
             dst = out / f"{asset['id']}.webp"
-            subprocess.run(["cwebp", "-quiet", "-q", "80", "-resize", str(asset["width"]), "0", str(raw), "-o", str(dst)], check=True)
+            subprocess.run(["cwebp", "-quiet", "-q", "82", "-alpha_q", "90", "-resize", str(asset["width"]), "0", str(raw), "-o", str(dst)], check=True)
             print(f"{asset['id']}: fertig, {dst.stat().st_size // 1024} KB", flush=True)
         return
 

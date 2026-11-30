@@ -88,6 +88,11 @@ export function start(container, { lang, best = 0, onEnd }) {
     canvas.height = H * dpr;
     ctx.scale(dpr, dpr);
 
+    const cookieImages = Object.fromEntries(SHAPES.map(kind => {
+        const img = new Image();
+        img.src = `images/games/cookie-${kind}.webp`;
+        return [kind, img];
+    }));
     const bg = new Image();
     bg.src = 'images/games/day18-bg.webp';
     bg.addEventListener('load', () => { if (!state.running) draw(0); });
@@ -234,48 +239,66 @@ export function start(container, { lang, best = 0, onEnd }) {
     }
 
     function drawCookie(c, x, y, scale) {
-        const raw = [240, 214, 160];
-        const baked = [205, 130, 62];
-        const mix = raw.map((v, i) => Math.round(v + (baked[i] - v) * c.bake));
+        const img = cookieImages[c.kind];
+        const painted = img.complete && img.naturalWidth > 0;
         ctx.save();
         ctx.translate(x, y);
         ctx.scale(scale, scale);
-        ctx.shadowColor = 'rgba(40,20,5,0.35)';
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = 3;
-        shapePath(ctx, c.kind);
-        const g = ctx.createRadialGradient(-10, -12, 4, 0, 0, 52);
-        g.addColorStop(0, `rgb(${mix.map(v => Math.min(255, v + 30)).join(',')})`);
-        g.addColorStop(1, `rgb(${mix.join(',')})`);
-        ctx.fillStyle = g;
-        ctx.fill();
-        ctx.shadowColor = 'transparent';
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = `rgba(110,60,25,${0.3 + 0.5 * c.bake})`;
-        ctx.stroke();
-        if (c.broken && c.bake >= 1) {
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = '#6b3d1c';
-            ctx.beginPath();
-            ctx.moveTo(-30, -18);
-            ctx.lineTo(-8, -4);
-            ctx.lineTo(-14, 8);
-            ctx.lineTo(8, 14);
-            ctx.lineTo(30, 30);
+
+        // roher Teig, der beim Backen ins gemalte Plätzchen übergeht
+        if (!painted || c.bake < 1) {
+            const bake = painted ? 0 : c.bake;
+            const mix = [240, 214, 160].map((v, i) => Math.round(v + ([205, 130, 62][i] - v) * bake));
+            ctx.globalAlpha = painted ? 1 - c.bake : 1;
+            ctx.shadowColor = 'rgba(40,20,5,0.35)';
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetY = 3;
+            shapePath(ctx, c.kind);
+            const g = ctx.createRadialGradient(-10, -12, 4, 0, 0, 52);
+            g.addColorStop(0, `rgb(${mix.map(v => Math.min(255, v + 30)).join(',')})`);
+            g.addColorStop(1, `rgb(${mix.join(',')})`);
+            ctx.fillStyle = g;
+            ctx.fill();
+            ctx.shadowColor = 'transparent';
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = `rgba(110,60,25,${0.3 + 0.5 * bake})`;
             ctx.stroke();
-        } else if (c.bake >= 1) {
+        }
+        if (painted && c.bake > 0) {
+            ctx.globalAlpha = c.bake;
+            ctx.shadowColor = 'rgba(40,20,5,0.4)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetY = 4;
+            ctx.drawImage(img, -57, -57, 114, 114);
+            ctx.shadowColor = 'transparent';
+        }
+        ctx.globalAlpha = 1;
+
+        if (c.broken && c.bake >= 1) {
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = 'rgba(70,35,12,0.9)';
+            ctx.beginPath();
+            ctx.moveTo(-34, -20);
+            ctx.lineTo(-9, -4);
+            ctx.lineTo(-15, 9);
+            ctx.lineTo(9, 15);
+            ctx.lineTo(34, 32);
+            ctx.stroke();
+            ctx.fillStyle = '#c98a4a';
+            [[38, 36], [-40, -24], [30, 42]].forEach(([cx, cy]) => {
+                ctx.beginPath();
+                ctx.arc(cx, cy, 3.5, 0, TAU);
+                ctx.fill();
+            });
+        } else if (!painted && c.bake >= 1) {
             ctx.setLineDash([3, 4]);
             ctx.lineWidth = 3;
             ctx.strokeStyle = '#fffaf0';
             shapePath(ctx, c.kind, 0.74);
             ctx.stroke();
             ctx.setLineDash([]);
-            ['#d8453a', '#3f8a4a', '#f2c14e'].forEach((color, i) => {
-                ctx.fillStyle = color;
-                ctx.beginPath();
-                ctx.arc(-10 + i * 10, 2 + (i % 2) * 6, 3.2, 0, TAU);
-                ctx.fill();
-            });
         }
         ctx.restore();
     }
@@ -299,7 +322,7 @@ export function start(container, { lang, best = 0, onEnd }) {
             const cx = left + 45 + i * 70;
             const c = state.tray[i];
             if (c) {
-                drawCookie(c, cx, TRAY_Y + 30, 0.42);
+                drawCookie(c, cx, TRAY_Y + 29, 0.5);
                 ctx.font = '700 12px Nunito, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillStyle = '#6a4a2a';
