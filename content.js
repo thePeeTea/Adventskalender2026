@@ -28,7 +28,7 @@ const CONTENT = [
     { day: 13, img: "images/day13.webp", alt: { de: "Adventskranz mit drei brennenden Kerzen", en: "An advent wreath with three candles lit" },
       text: { de: "Drei Kerzen brennen schon. Je dunkler der Dezember, desto schöner leuchten sie.", en: "Three candles lit. The darker December gets, the brighter they glow." } },
     { day: 14, img: "images/day14.webp", alt: { de: "Tisch mit Grußkarten und Umschlägen zum Verschicken", en: "A table with greeting cards and envelopes ready to send" },
-      text: { de: "Gute Wünsche kosten nichts und kommen immer an. Verschick heute einen.", en: "Good wishes are free and always fit. Send one off today." } },
+      text: { de: "Eine liebe Nachricht kostet nichts und freut immer. Schreib heute jemandem ein paar nette Zeilen.", en: "A kind note costs nothing and always makes someone's day. Send a few warm words today." } },
     { day: 15, img: "images/day15.webp", alt: { de: "Lebkuchen mit Zuckerguss auf dem Küchentisch", en: "Gingerbread with icing on the kitchen table" },
       text: { de: "Zuckerguss auf dem Lebkuchen, Puderzucker auf den Dächern: Der Winter backt mit.", en: "Icing on the gingerbread, powdered sugar on the rooftops. Winter's baking too." } },
     { day: 16, img: "images/day16.webp", alt: { de: "Ein schief, aber liebevoll eingepacktes Geschenk", en: "A wonky but lovingly wrapped present" },
