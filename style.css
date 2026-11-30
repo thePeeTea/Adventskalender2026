@@ -570,6 +570,7 @@ h1 {
 .game-overlay[hidden] { display: none; }
 .game-overlay h3 { margin: 0; font-family: var(--font-head); font-size: 1.8rem; }
 .game-overlay p { margin: 0.25rem 0 0; line-height: 1.4; }
+.game-overlay .game-legend { font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.5rem; }
 
 .test-badge {
     position: fixed;
