@@ -131,9 +131,14 @@
             '--stars-op': clamp01((dark - 0.45) / 0.4).toFixed(2),
             '--moon-op': clamp01((dark - 0.75) / 0.15).toFixed(2),
             '--star24-op': day >= 24 ? 1 : 0,
+            '--lights': clamp01((dark - 0.25) / 0.35).toFixed(2),
             '--dark': dark.toFixed(2),
         };
         Object.entries(vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+
+        // Nachtfilter für Häuser und Kulisse: dunkler und bläulich statt grau
+        const [red, green, blue] = [1 - 0.52 * dark, 1 - 0.45 * dark, 1 - 0.2 * dark].map(v => v.toFixed(3));
+        $('#night-matrix').setAttribute('values', `${red} 0 0 0 0  0 ${green} 0 0 0  0 0 ${blue} 0 ${(0.03 * dark).toFixed(3)}  0 0 0 1 0`);
     }
 
     function createStars() {
@@ -213,6 +218,81 @@
 
     // --- Dorf ---------------------------------------------------------
 
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const TEXTURE = { 'wall-wood': 'planks', 'wall-red': 'planks', 'wall-ochre': 'bricks', 'wall-ochre-dark': 'bricks' };
+    const BULB_COLORS = ['#ffe9a8', '#ff7a6b', '#8fe3a1', '#ffd166'];
+
+    function random(seed) {
+        return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    }
+
+    // Punkte entlang einer Schneekappe ("M x y L x y …"), mit Richtung und Normale nach unten
+    function alongPath(d, step, start) {
+        const n = d.match(/-?\d+(\.\d+)?/g).map(Number);
+        const pts = [];
+        for (let i = 0; i + 3 < n.length; i += 2) {
+            const [x1, y1, x2, y2] = n.slice(i, i + 4);
+            const len = Math.hypot(x2 - x1, y2 - y1);
+            const ux = (x2 - x1) / len;
+            const uy = (y2 - y1) / len;
+            const [nx, ny] = -ux > 0 ? [uy, -ux] : [-uy, ux];
+            for (let t = start; t < len - start / 2; t += step) {
+                pts.push({ x: x1 + ux * t, y: y1 + uy * t, nx, ny, t, len, seg: i / 2, last: i + 4 >= n.length });
+            }
+        }
+        return pts;
+    }
+
+    // Veredelt eine Haus- oder Kulissen-SVG und liefert Zusatz-Markup für die helle Lichter-Ebene.
+    function decorate(svg, { seed, lights }) {
+        const rnd = random(seed);
+        let overlay = '';
+
+        svg.querySelectorAll('.wall, .roof').forEach(el => {
+            const kind = [...el.classList].map(c => TEXTURE[c]).find(Boolean) || (el.classList.contains('roof') ? 'shingles' : 'plaster');
+            ['url(#shade)', `url(#tex-${kind})`].forEach(fill => {
+                const layer = el.cloneNode();
+                layer.setAttribute('class', 'tex');
+                layer.setAttribute('fill', fill);
+                el.after(layer);
+            });
+        });
+
+        svg.querySelectorAll('.snow-cap:not(.thin)').forEach((cap, capIndex) => {
+            const d = cap.getAttribute('d');
+            let extra = '';
+            alongPath(d, 8, 6).forEach(p => {
+                extra += `<ellipse class="snow" cx="${(p.x + p.nx * 3).toFixed(1)}" cy="${(p.y + p.ny * 3).toFixed(1)}" rx="${(2.4 + rnd() * 1.4).toFixed(1)}" ry="${(2 + rnd()).toFixed(1)}"/>`;
+            });
+            alongPath(d, 5, 3).filter(p => (p.seg === 0 && p.t < p.len * 0.35) || (p.last && p.t > p.len * 0.65)).forEach(p => {
+                const bx = p.x + p.nx * 2.5;
+                const by = p.y + p.ny * 2.5;
+                extra += `<polygon class="icicle" points="${(bx - 1.5).toFixed(1)},${by.toFixed(1)} ${(bx + 1.5).toFixed(1)},${by.toFixed(1)} ${bx.toFixed(1)},${(by + 4 + rnd() * 7).toFixed(1)}"/>`;
+            });
+            cap.insertAdjacentHTML('afterend', extra);
+
+            if (lights && capIndex === 0) {
+                const bulbs = alongPath(d, 8, 7).map((p, i) => ({ x: p.x + p.nx * (7 + (i % 2) * 1.5), y: p.y + p.ny * (7 + (i % 2) * 1.5), i }));
+                overlay += `<g class="bulbs"><polyline class="wire" points="${bulbs.map(b => `${b.x.toFixed(1)},${b.y.toFixed(1)}`).join(' ')}"/>`
+                    + bulbs.map(b => `<circle class="bulb-glow" cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="5.5" fill="url(#bulb-glow)"/>`
+                        + `<circle class="bulb" cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="1.8" fill="${BULB_COLORS[b.i % 4]}"/>`).join('')
+                    + '</g>';
+            }
+        });
+
+        svg.querySelectorAll('.chimney').forEach(ch => {
+            const x = +ch.getAttribute('x') + ch.getAttribute('width') / 2;
+            const y = +ch.getAttribute('y') - 4;
+            overlay += [0, 1, 2].map(i => `<circle class="puff puff-${i}" cx="${x}" cy="${y}" r="4"/>`).join('');
+        });
+
+        const group = document.createElementNS(SVG_NS, 'g');
+        group.setAttribute('filter', 'url(#night)');
+        group.append(...svg.childNodes);
+        svg.append(group);
+        return overlay;
+    }
+
     function renderVillage() {
         const streets = {};
         ['back', 'front'].forEach(row => {
@@ -228,15 +308,16 @@
             el.style.setProperty('--leaf', house.leaf);
             const { w, h } = house;
             const snowBank = `<path class="snow" d="M0 ${h - 5} Q${w * 0.25} ${h - 10} ${w * 0.5} ${h - 6} T${w} ${h - 5} V${h} H0Z"/>`;
-            el.innerHTML = `<svg class="base" viewBox="0 0 ${w} ${h}" aria-hidden="true">${house.svg}${snowBank}</svg>`
-                + (house.overlay ? `<svg class="overlay" viewBox="0 0 ${w} ${h}" aria-hidden="true">${house.overlay}</svg>` : '');
+            el.innerHTML = `<svg class="base" viewBox="0 0 ${w} ${h}" aria-hidden="true">${house.svg}${snowBank}</svg>`;
+            const extra = decorate(el.querySelector('.base'), { seed: house.w * 7 + house.h, lights: house.lights });
+            el.insertAdjacentHTML('beforeend', `<svg class="overlay" viewBox="0 0 ${w} ${h}" aria-hidden="true">${extra}${house.overlay || ''}</svg>`);
 
             house.windows.forEach(win => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'win' + (win.door ? ' door' : '') + (win.plaque ? ' plaque' : '');
                 btn.style.cssText = `left:${win.x / w * 100}%;top:${win.y / h * 100}%;width:${win.w / w * 100}%;height:${win.h / h * 100}%`;
-                btn.innerHTML = `<span class="pane"></span><span class="leaf"><span class="num">${win.day}</span></span>`;
+                btn.innerHTML = `<span class="pane"></span><span class="leaf"><span class="num">${win.day}</span></span>${win.plaque ? '' : '<span class="sill"></span>'}`;
                 btn.addEventListener('click', () => onDoor(btn, win.day));
                 doors.set(win.day, btn);
                 el.appendChild(btn);
@@ -250,7 +331,10 @@
         ['left', 'right'].forEach(side => {
             const { base, lights } = SCENERY.build(side);
             const box = `viewBox="0 0 ${width} ${height}" preserveAspectRatio="${side === 'left' ? 'xMaxYMax' : 'xMinYMax'} meet"`;
-            $(`.edge-${side}`).innerHTML = `<svg class="base" ${box}>${base}</svg><svg class="overlay" ${box}>${lights}</svg>`;
+            const edge = $(`.edge-${side}`);
+            edge.innerHTML = `<svg class="base" ${box}>${base}</svg>`;
+            const extra = decorate(edge.querySelector('.base'), { seed: side === 'left' ? 5 : 9 });
+            edge.insertAdjacentHTML('beforeend', `<svg class="overlay" ${box}>${extra}${lights}</svg>`);
         });
     }
 

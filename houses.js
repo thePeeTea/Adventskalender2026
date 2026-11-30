@@ -2,9 +2,10 @@
 // row: hintere oder vordere Straße (am Desktop); am Handy fließen beide nacheinander.
 // Koordinaten im viewBox (0 0 w h); Fenster werden daraus in Prozent umgerechnet.
 // svg: wird nachts abgedunkelt. overlay: bleibt hell (Lichter).
+// Texturen, Schneetropfen, Eiszapfen, Rauch und Lichterketten (lights: true) ergänzt app.js automatisch.
 const HOUSES = [
     {
-        id: 'hut', row: 'front', w: 100, h: 120, leaf: '#2f5d50',
+        id: 'hut', row: 'front', w: 100, h: 120, lights: true, leaf: '#2f5d50',
         svg: `
             <rect class="wall wall-wood" x="8" y="60" width="84" height="60"/>
             <path class="beam" d="M8 82H92M8 104H92"/>
@@ -18,7 +19,7 @@ const HOUSES = [
         ],
     },
     {
-        id: 'bakery', row: 'front', w: 130, h: 160, leaf: '#7a3b2e',
+        id: 'bakery', row: 'front', w: 130, h: 160, lights: true, leaf: '#7a3b2e',
         svg: `
             <rect class="wall wall-cream" x="6" y="62" width="118" height="98"/>
             <rect class="chimney" x="92" y="26" width="12" height="30"/>
@@ -48,7 +49,7 @@ const HOUSES = [
         ],
     },
     {
-        id: 'timber', row: 'back', w: 130, h: 200, leaf: '#3c5a7a',
+        id: 'timber', row: 'back', w: 130, h: 200, lights: true, leaf: '#3c5a7a',
         svg: `
             <rect class="chimney" x="26" y="30" width="12" height="30"/>
             <rect class="snow" x="24" y="27" width="16" height="5" rx="2.5"/>
@@ -66,11 +67,19 @@ const HOUSES = [
     {
         id: 'tree', row: 'front', w: 140, h: 230, leaf: '#b8862f',
         svg: `
-            <rect class="trunk" x="63" y="186" width="14" height="20"/>
-            <polygon class="tree" points="70,22 34,92 106,92"/>
-            <polygon class="tree" points="70,58 22,136 118,136"/>
-            <polygon class="tree" points="70,100 10,190 130,190"/>
-            <path class="snow-cap thin" d="M42 90 L70 84 L98 90 M30 134 L70 126 L110 134 M18 188 L70 180 L122 188"/>`,
+            <rect class="trunk" x="63" y="182" width="14" height="24"/>
+            <path class="tree" d="M70 84L12 184Q27 172 41 184Q56 172 70 184Q84 172 99 184Q113 172 128 184Z"/>
+            <path class="tree-shade" d="M70 84L128 184Q113 172 99 184Q84 172 70 184Z"/>
+            <path class="tree" d="M70 46L28 124Q42 114 56 124Q70 114 84 124Q98 114 112 124Z"/>
+            <path class="tree-shade" d="M70 46L112 124Q98 114 84 124Q70 114 70 124Z"/>
+            <path class="tree" d="M70 18L40 78Q55 70 70 78Q85 70 100 78Z"/>
+            <path class="tree-shade" d="M70 18L100 78Q85 70 70 78Z"/>
+            <path class="snow" d="M30 182q6-5 11 0q-5 3-11 0ZM86 182q7-5 13 0q-6 3-13 0ZM44 122q5-4 10 0q-5 3-10 0ZM96 122q5-4 11 0q-5 3-11 0ZM52 76q5-4 9 0q-4 3-9 0Z"/>
+            <path class="garland" d="M50 62Q70 72 90 58M36 104Q70 120 104 100M24 150Q70 172 116 146"/>
+            <circle class="bauble red" cx="56" cy="69" r="3.6"/><circle class="bauble gold" cx="84" cy="64" r="3.2"/>
+            <circle class="bauble gold" cx="46" cy="114" r="3.4"/><circle class="bauble red" cx="92" cy="110" r="3.6"/>
+            <circle class="bauble red" cx="38" cy="170" r="3.8"/><circle class="bauble gold" cx="64" cy="164" r="3.4"/>
+            <circle class="bauble red" cx="104" cy="168" r="3.6"/><circle class="bauble gold" cx="82" cy="140" r="3.2"/>`,
         overlay: `
             <g class="night-star"><circle cx="70" cy="-34" r="9"/><path d="M70 -58V-10M46 -34H94M57 -47L83 -21M83 -47L57 -21"/></g>
             <g class="tree-lights">
@@ -86,7 +95,7 @@ const HOUSES = [
         ],
     },
     {
-        id: 'townhall', row: 'back', w: 160, h: 240, leaf: '#5a3d6b',
+        id: 'townhall', row: 'back', w: 160, h: 240, lights: true, leaf: '#5a3d6b',
         svg: `
             <rect class="wall wall-ochre" x="6" y="104" width="148" height="136"/>
             <polygon class="roof roof-red" points="0,108 80,76 160,108"/>
@@ -131,7 +140,7 @@ const HOUSES = [
         ],
     },
     {
-        id: 'cottage', row: 'front', w: 110, h: 130, leaf: '#2e4f6e',
+        id: 'cottage', row: 'front', w: 110, h: 130, lights: true, leaf: '#2e4f6e',
         svg: `
             <rect class="chimney" x="74" y="28" width="11" height="26"/>
             <rect class="snow" x="72" y="25" width="15" height="5" rx="2.5"/>
