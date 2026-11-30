@@ -3,6 +3,8 @@
     const DAY_MS = 864e5;
     const KEY_OPENED = 'advent2026_opened';
     const KEY_LANG = 'advent2026_lang';
+    // Spiele, die schon fertig sind (games/<name>.js); die übrigen zeigen „Spiel kommt bald“.
+    const READY_GAMES = new Set(['day06']);
 
     const UI = {
         de: {
@@ -13,6 +15,8 @@
             locked: 'noch verschlossen',
             close: 'Schließen',
             gameSoon: 'Spiel kommt bald',
+            play: 'Spiel starten',
+            gameError: 'Das Spiel konnte gerade nicht geladen werden. Versuch es später noch einmal.',
             imageSoon: 'Bild folgt',
             test: 'Testmodus',
             allOpen: 'alle offen',
@@ -28,6 +32,8 @@
             locked: 'still locked',
             close: 'Close',
             gameSoon: 'Game coming soon',
+            play: 'Play',
+            gameError: "The game couldn't be loaded right now. Please try again later.",
             imageSoon: 'Picture coming soon',
             test: 'Test mode',
             allOpen: 'all unlocked',
@@ -54,6 +60,7 @@
     const modalFigure = $('#modal-figure');
     const modalText = $('#modal-text');
     const gameBtn = $('#game-btn');
+    const gameArea = $('#game-area');
     const langBtn = $('#lang-toggle');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -103,6 +110,7 @@
 
     let lang = store.get(KEY_LANG) || ((navigator.language || '').startsWith('de') ? 'de' : 'en');
     let currentDay = null;
+    let game = null;
     let finaleShown = opened.size === 24;
     const doors = new Map();
 
@@ -391,9 +399,10 @@
         } else {
             modalFigure.appendChild(placeholder());
         }
+        const ready = READY_GAMES.has(item.game);
         gameBtn.hidden = !item.game;
-        gameBtn.disabled = true;
-        gameBtn.textContent = t.gameSoon;
+        gameBtn.disabled = !ready;
+        gameBtn.textContent = ready ? t.play : t.gameSoon;
     }
 
     function openModal(day) {
@@ -404,7 +413,29 @@
 
     modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
     $('.modal-close').addEventListener('click', () => modal.close());
+    gameBtn.addEventListener('click', async () => {
+        const day = currentDay;
+        const item = CONTENT.find(c => c.day === day);
+        const key = `advent2026_best_${day}`;
+        modal.classList.add('playing');
+        try {
+            const mod = await import(`./games/${item.game}.js`);
+            if (currentDay !== day) return;
+            game = mod.start(gameArea, {
+                lang,
+                best: Number(store.get(key)) || 0,
+                onEnd: score => { if (score > (Number(store.get(key)) || 0)) store.set(key, String(score)); },
+            });
+        } catch {
+            gameArea.textContent = UI[lang].gameError;
+        }
+    });
+
     modal.addEventListener('close', () => {
+        game?.stop();
+        game = null;
+        gameArea.replaceChildren();
+        modal.classList.remove('playing');
         doors.get(currentDay)?.focus();
         if (!finaleShown && opened.size === 24) {
             finaleShown = true;

@@ -533,6 +533,40 @@ h1 {
 }
 .game-btn:disabled { background: #b9ad9a; cursor: default; }
 
+.modal.playing { width: min(94vw, 680px); }
+.modal.playing .modal-figure,
+.modal.playing .modal-text,
+.modal.playing #game-btn { display: none; }
+.game-area:empty { display: none; }
+
+.game { position: relative; }
+.game-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: 12px;
+    background: #1d2a50;
+    touch-action: none;
+    cursor: none;
+}
+.game-canvas:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.25rem;
+    padding: 1rem;
+    border-radius: 12px;
+    text-align: center;
+    color: #fff;
+    background: rgba(10, 16, 35, 0.72);
+}
+.game-overlay[hidden] { display: none; }
+.game-overlay h3 { margin: 0; font-family: var(--font-head); font-size: 1.8rem; }
+.game-overlay p { margin: 0.25rem 0 0; line-height: 1.4; }
+
 .test-badge {
     position: fixed;
     left: 50%;
