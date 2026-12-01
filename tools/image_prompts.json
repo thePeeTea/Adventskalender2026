@@ -32,7 +32,7 @@
       "day": 3,
       "house": "Stadthaus, Tür",
       "light": "morning",
-      "scene": "Through the open front door of a narrow townhouse: a quiet hallway with a bench, a pair of boots, a scarf on a hook and an open book on a cushion; a sleepy cat curled up on the bench.",
+      "scene": "Standing on the snowy doorstep, looking straight through the open front door of a narrow townhouse into its hallway. One single consistent viewpoint and perspective: the door frame with a snowy threshold step frames the whole picture, the door leaf has swung inward against the hallway wall. No window and no view of the street; everything visible is inside the hallway. A quiet hallway with a bench, a pair of boots, a scarf on a hook and an open book on a cushion; a sleepy cat curled up on the bench.",
       "alt": {
         "de": "Ruhiger Flur mit Bank, Stiefeln und schlafender Katze",
         "en": "A quiet hallway with a bench, boots and a sleeping cat"
@@ -52,7 +52,7 @@
       "day": 5,
       "house": "Werkstatt, Tor",
       "light": "morning",
-      "scene": "A carpenter's workshop: a pair of freshly polished boots standing on the workbench next to a shoe brush and polish tin, wood shavings, small wooden toys on a shelf.",
+      "scene": "Standing on the snowy doorstep, looking straight through the open wooden gate door of a carpenter's workshop into the workshop. One single consistent viewpoint and perspective: the door frame with a snowy threshold step frames the whole picture, the door leaf has swung inward against the inside wall. No window and no view of the street; everything visible is inside. A pair of freshly polished boots standing on the workbench next to a shoe brush and polish tin, wood shavings, small wooden toys on a shelf.",
       "alt": {
         "de": "Werkstatt mit frisch geputzten Stiefeln auf der Werkbank",
         "en": "A workshop with freshly polished boots on the workbench"
@@ -112,7 +112,7 @@
       "day": 11,
       "house": "Bäckerei, Tür",
       "light": "afternoon",
-      "scene": "Through the bakery's open door: a small knitted snowman figurine sitting relaxed on the counter next to a bench, a calm, unhurried scene with a teapot and cinnamon rolls.",
+      "scene": "Standing on the snowy doorstep, looking straight through the open front door of a small bakery into the shop. One single consistent viewpoint and perspective: the door frame with a snowy threshold step frames the whole picture, the door leaf has swung inward against the inside wall. No window and no view of the street; everything visible is inside. A small knitted snowman figurine sitting relaxed on the counter next to a bench, a calm, unhurried scene with a teapot and cinnamon rolls.",
       "alt": {
         "de": "Bäckerei mit einer kleinen Schneemann-Figur auf der Theke",
         "en": "A bakery with a little snowman figure on the counter"
@@ -192,7 +192,7 @@
       "day": 19,
       "house": "Rathaus, Tor",
       "light": "dusk",
-      "scene": "Through the big town-hall door: a festive hall with a decorated tree in the corner, a long table set with many mugs and plates, empty chairs pulled close as if friends just stepped away.",
+      "scene": "Standing on the snowy steps, looking straight through the big open double door of the town hall into its hall. One single consistent viewpoint and perspective: the door frame with a snowy threshold step frames the whole picture, the door leaves have swung inward against the inside wall. No window and no view of the street; everything visible is inside. A festive hall with a decorated tree in the corner, a long table set with many mugs and plates, empty chairs pulled close as if friends just stepped away.",
       "alt": {
         "de": "Festsaal mit geschmücktem Baum und gedeckter Tafel",
         "en": "A festive hall with a decorated tree and a set table"
@@ -222,7 +222,7 @@
       "day": 22,
       "house": "Laden, Tür",
       "light": "night",
-      "scene": "Behind the shop's door: a counter half-covered with rustling wrapping paper, ribbons and a hidden present peeking out from under a cloth, a cat sitting on top as a guard.",
+      "scene": "Standing on the snowy doorstep, looking straight through the open front door of a small shop into the shop. One single consistent viewpoint and perspective: the door frame with a snowy threshold step frames the whole picture, the door leaf has swung inward against the inside wall. No window and no view of the street; everything visible is inside. A counter half-covered with rustling wrapping paper, ribbons and a hidden present peeking out from under a cloth, a cat sitting on top as a guard.",
       "alt": {
         "de": "Laden mit Geschenkpapier und einem versteckten Geschenk",
         "en": "A shop with wrapping paper and a hidden present"
